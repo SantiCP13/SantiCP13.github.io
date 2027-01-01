@@ -323,12 +323,7 @@ html[data-theme=dark] .gen{background:#1e1a16}
 html[data-theme=dark] .card .media{background:var(--card)}
 
 /* ---- marquesina ---- */
-.marquee{border-top:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:22px 0;position:relative}
-.marquee[hidden],#skills[hidden],#tools[hidden],#services[hidden],#navLinks a[href="#services"][hidden]{display:none}
-.marquee .track{display:inline-flex;font-family:var(--serif);font-size:clamp(28px,4vw,56px);will-change:transform}
-.marquee .track-half{display:flex;flex:none;gap:4vw;padding-right:4vw}
-.marquee .track span{display:inline-flex;align-items:center;gap:4vw}
-.marquee .track span::after{content:"✳";color:var(--accent);font-size:.6em}
+#skills[hidden],#tools[hidden],#services[hidden],#navLinks a[href="#services"][hidden]{display:none}
 
 /* ---- titulares por letra ---- */
 .ch{display:inline-block;will-change:transform}
@@ -354,8 +349,8 @@ html{font-family:var(--sans);font-weight:400;-webkit-font-smoothing:antialiased;
 /* escala fluida: crece con el ancho, con mínimo y máximo */
 :root{--fs-hero:clamp(2.6rem,1.2rem + 7.2vw,8.5rem);--fs-h2:clamp(2.2rem,1.3rem + 4.2vw,5.5rem);--fs-h3:clamp(1.35rem,1.1rem + 1vw,2rem);
   --fs-pitch:clamp(1.25rem,1rem + 1.4vw,2.25rem);--fs-body:clamp(.95rem,.9rem + .25vw,1.125rem);--fs-label:clamp(.78rem,.75rem + .1vw,.84rem);
-  --fs-big:clamp(2.8rem,1rem + 9vw,11rem);--fs-list:clamp(1.6rem,1rem + 3vw,4rem);--fs-marquee:clamp(1.4rem,1rem + 2vw,3rem)}
-.hero h1,.sec-head h2,.card h3,.envcard h4,.modal h3,footer .big,.marquee .track,.lrow h3,.loader .count,dialog h4{font-family:var(--serif)!important;font-style:normal}
+  --fs-big:clamp(2.8rem,1rem + 9vw,11rem);--fs-list:clamp(1.6rem,1rem + 3vw,4rem)}
+.hero h1,.sec-head h2,.card h3,.envcard h4,.modal h3,footer .big,.lrow h3,.loader .count,dialog h4{font-family:var(--serif)!important;font-style:normal}
 .hero h1{font-size:var(--fs-hero);font-weight:800!important;line-height:.95;letter-spacing:-.035em}
 .hero h1 em{font-style:normal;font-weight:inherit;letter-spacing:inherit;color:inherit}
 .hero h1 .line-mask:nth-child(n+2 of .line-mask){font-weight:300;letter-spacing:-.03em;font-size:.5em;line-height:1.05}
@@ -374,7 +369,6 @@ html{font-family:var(--sans);font-weight:400;-webkit-font-smoothing:antialiased;
 .lrow h3{font-size:var(--fs-list);font-weight:600!important;letter-spacing:-.025em;line-height:1.05}
 .modal h3{font-size:var(--fs-h2);font-weight:700!important;letter-spacing:-.03em;line-height:1}
 footer .big{font-size:var(--fs-big);font-weight:800!important;letter-spacing:-.04em;line-height:.95}
-.marquee .track{font-size:var(--fs-marquee);font-weight:300!important;letter-spacing:-.01em}
 .loader .count{font-size:clamp(5rem,22vw,16rem);font-weight:800!important;letter-spacing:-.05em}
 dialog h4{font-size:var(--fs-h3)!important;font-weight:700!important}
 .pitch{font-family:var(--sans);font-size:var(--fs-pitch);font-weight:300;letter-spacing:-.02em;line-height:1.3}
@@ -477,7 +471,6 @@ nav.menu-on .menuBtn span:nth-child(2){top:21px;transform:rotate(-45deg)}
   dialog .btn{width:auto;flex:1}
   footer{padding:12vh 5vw 5vh}
   footer .row{flex-direction:column;margin-top:5vh}
-  .marquee{padding:14px 0}
 }
 @media (max-width:420px){
   .skills{grid-template-columns:1fr}
@@ -492,7 +485,7 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-2;pointer-events:none
   background:radial-gradient(40% 35% at 12% 20%,rgba(var(--a1),.16),transparent 70%),radial-gradient(35% 30% at 88% 35%,rgba(var(--a2),.16),transparent 70%),
   radial-gradient(40% 35% at 70% 85%,rgba(var(--a3),.14),transparent 70%),radial-gradient(30% 30% at 20% 80%,rgba(var(--a4),.1),transparent 70%)}
 html[data-theme=dark] body::before{opacity:1.6}
-.glass,.skill,.exp,.edu,.tool,.lrow,.viewtog .chip,.modal .txt,footer,.toast,.marquee{
+.glass,.skill,.exp,.edu,.tool,.lrow,.viewtog .chip,.modal .txt,footer,.toast{
   background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border:1px solid var(--glass-brd);box-shadow:var(--glass-shadow)}
 /* tarjetas y bloques con esquinas suaves */
 .skills{border:none;display:grid;gap:12px}
@@ -507,7 +500,6 @@ html[data-theme=dark] body::before{opacity:1.6}
 .card .match,.card .del{background:var(--glass-strong);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur)}
 .tool{border-color:var(--glass-brd)}
 .tool.hit{background:var(--accent)}
-.marquee{border-left:none;border-right:none;border-radius:0}
 .modal .txt{border:none;border-left:1px solid var(--glass-brd);box-shadow:none}
 .modal{background:color-mix(in srgb,var(--bg) 60%,transparent);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px)}
 footer{margin:0 clamp(12px,2vw,24px) clamp(12px,2vw,24px);border-radius:clamp(24px,3vw,40px)}
@@ -536,7 +528,7 @@ html[data-theme=dark] .bgyear span{opacity:.06}
   .bgyear{font-size:min(58vh,72vw,40dvh)}
   .bgyear span{writing-mode:vertical-rl;transform:rotate(180deg)}
 }
-section,footer,.marquee{position:relative;z-index:1}
+section,footer{position:relative;z-index:1}
 .hero h1,.hero .meta{z-index:1;pointer-events:none}
 .cube-hit{position:absolute;left:0;top:0;border-radius:50%;clip-path:circle(50%);z-index:1;visibility:hidden;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
 .cube-hit.dragging{cursor:grabbing}
@@ -696,8 +688,6 @@ section:not(.svc){padding-block:clamp(48px,9vh,100px)}
 <canvas id="bg3dBack" aria-hidden="true"></canvas>
 <div class="bgyear" aria-hidden="true"><span></span></div>
 <canvas id="bg3d" aria-hidden="true"></canvas>
-
-<div class="marquee" aria-hidden="true" hidden><div class="track" id="marquee"></div></div>
 
 <section id="about">
   <div class="sec-head">
@@ -2031,32 +2021,6 @@ const lenis=new Lenis({lerp:reduce?1:.09,anchors:{offset:-60}});
 lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
 
 
-const marqueeTrack=document.getElementById('marquee');
-const marquee=marqueeTrack.parentElement;
-let marqueeOffset=0,marqueeHalf=0;
-
-function sizeMarquee(){
-  marqueeHalf=0;
-  marqueeOffset=0;
-  gsap.set(marqueeTrack,{x:0});
-  if(marquee.hidden)return;
-  const [first,second]=marqueeTrack.children;
-  first.innerHTML=first.dataset.words;
-  const width=first.getBoundingClientRect().width;
-  if(!width)return;
-  first.innerHTML=first.dataset.words.repeat(Math.max(1,Math.ceil(marquee.clientWidth*2/width)));
-  second.innerHTML=first.innerHTML;
-  marqueeHalf=first.getBoundingClientRect().width;
-}
-
-function renderMarquee(words){
-  marquee.hidden=!words.length;
-  const items=words.map(word=>`<span>${esc(word)}</span>`).join('');
-  marqueeTrack.innerHTML=items?'<div class="track-half"></div><div class="track-half"></div>':'';
-  if(items)marqueeTrack.firstElementChild.dataset.words=items;
-  sizeMarquee();
-}
-
 function renderTools(tools){
   const tags=env().tags;
   document.getElementById('tools').hidden=!tools.length;
@@ -2115,32 +2079,17 @@ function refreshSkills(){
   const grid=document.getElementById('skills');
   const section=document.getElementById('tools');
   const services=document.getElementById('services');
-  const height=()=>grid.offsetHeight+marquee.offsetHeight+section.offsetHeight+services.offsetHeight;
+  const height=()=>grid.offsetHeight+section.offsetHeight+services.offsetHeight;
   const oldHeight=height();
   const analyses=projects.map(analyzeProject);
   const {skills,tools}=collectSkills(analyses);
   const labels=[...new Set(skills.map(localized))];
   renderProfile(labels);
-  renderMarquee([...new Set([...labels,...tools])]);
   renderTools(tools);
   renderServices(collectServices(analyses));
   if(oldHeight!==height())ScrollTrigger.refresh();
 }
 
-addEventListener('resize',sizeMarquee);
-document.fonts.ready.then(sizeMarquee);
-let marqueeDirection=-1,marqueeBoost=0;
-lenis.on('scroll',e=>{
-  marqueeBoost=Math.min(Math.abs(e.velocity)*.6,40);
-  marqueeDirection=e.direction===1?-1:1;
-});
-gsap.ticker.add(()=>{
-  if(reduce||marquee.hidden||!marqueeHalf)return;
-  marqueeOffset+=marqueeDirection*(.6+marqueeBoost);
-  marqueeBoost*=.92;
-  marqueeOffset=((marqueeOffset%marqueeHalf)-marqueeHalf)%marqueeHalf;
-  gsap.set(marqueeTrack,{x:marqueeOffset});
-});
 
 renderTranslations();
 renderGrid(false);
