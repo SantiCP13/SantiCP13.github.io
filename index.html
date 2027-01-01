@@ -625,33 +625,8 @@ nav.menu-on ~ .totop{opacity:0!important;pointer-events:none}
 /* Ritmo vertical: cada sección aporta la mitad del espacio, así no se duplica entre vecinas (Servicios es un panel y conserva el suyo) */
 section:not(.svc){padding-block:clamp(48px,9vh,100px)}
 @media (min-width:801px){#about .sec-head{align-items:start}}
-#about:has(.areas:empty) .sec-head{margin-bottom:0}
+#about .sec-head{margin-bottom:0}
 #pitch{max-width:900px}
-.areas{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px) clamp(16px,3vw,48px);margin:0}
-.areas:empty{display:none}
-.area{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:baseline}
-.area dt{font-family:var(--serif);font-weight:800;font-size:clamp(64px,8.6vw,136px);letter-spacing:-.05em;line-height:.95}
-.area dd{margin:0;max-width:34ch;font-family:var(--sans);font-size:clamp(1rem,.8rem + .7vw,1.4rem);line-height:1.5}
-.area-term{position:relative;display:inline-block;padding-right:.34em}
-/* el relleno evita que background-clip recorte la «g» y la última letra */
-.area-word{display:inline-block;color:var(--ink);padding:.05em .07em .2em 0;margin:-.05em -.07em -.2em 0}
-@supports (background-clip:text){
-  .area-word{
-    background:linear-gradient(90deg,var(--ink) var(--fill,100%),color-mix(in srgb,var(--ink) 18%,transparent) var(--fill,100%));
-    background-clip:text;color:transparent;
-  }
-}
-.area-pixels{position:absolute;right:0;bottom:0;width:.34em;height:.2em;pointer-events:none}
-.area-pixels i{position:absolute;width:.08em;height:.08em;border-radius:.015em;background:var(--accent)}
-.area-pixels i:nth-child(1){left:.03em;top:0}
-.area-pixels i:nth-child(2){left:.13em;top:.06em}
-.area-pixels i:nth-child(3){left:.23em;top:.12em}
-@media (max-width:799px){
-  .areas{grid-template-columns:minmax(0,1fr)}
-  .area{justify-items:center;gap:12px;text-align:center}
-  .area dt{font-size:min(13vw,104px)}
-  .area dd{max-width:32ch;text-wrap:balance}
-}
 .pitch-lead,.pitch-body{display:block}
 .pitch-lead{font-family:var(--serif);font-weight:700;font-size:clamp(1.6rem,1.1rem + 2.1vw,3rem);line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
 .pitch-lead+.pitch-body{margin-top:1.1em;font-size:clamp(1.05rem,.98rem + .35vw,1.3rem);font-weight:400;line-height:1.6;letter-spacing:0;max-width:62ch}
@@ -700,7 +675,6 @@ section:not(.svc){padding-block:clamp(48px,9vh,100px)}
     <div class="sec-label" id="envTag" role="heading" aria-level="2"><span class="sl-title" data-i18n="profile">Perfil</span></div>
     <div class="pitch-col"><p class="pitch" id="pitch"></p></div>
   </div>
-  <dl class="areas" id="areas"></dl>
 </section>
 
 <section id="services" class="svc" hidden>
@@ -1348,11 +1322,7 @@ const DATA = {
     {n:'Unity',tags:['interactivo','3d']},{n:'Arduino',tags:['interactivo','instalacion']},{n:'Lottie',tags:['motion','ui']}
   ],
   envs: [
-    {id:'general',label:{es:'General',en:"General"},role:{es:'Diseño, código y movimiento en un solo perfil: de la estrategia al lanzamiento.',en:"Design, code and motion in one profile: from strategy to launch."},lead:{es:'Diseño, desarrollo y producción multimedia para empresas y proyectos de gran escala.',en:"Design, development and multimedia production for companies and large-scale projects."},pitch:{es:'Soy Santiago Castillo, ingeniero en Multimedia. Integro tres disciplinas en un mismo proceso, desde el levantamiento de requisitos hasta la entrega final, con un solo criterio técnico y visual.',en:"I'm Santiago Castillo, a multimedia engineer. I bring three disciplines into a single process, from requirements to final delivery, with one technical and visual standard."},areas:[
-      {t:{es:'Diseño',en:'Design'},match:['UX/UI design','Branding']},
-      {t:{es:'Desarrollo',en:'Development'},match:['Web development','SEO','Full stack','Backend and APIs','Mobile apps','Data visualization','E-learning','E-commerce','Artificial intelligence','Databases']},
-      {t:{es:'Multimedia',en:'Multimedia'},match:['Creative frontend','Video games','3D / WebGL','Motion graphics','Multimedia production','Interactive installations','AR / VR']}
-    ],tags:[]},
+    {id:'general',label:{es:'General',en:"General"},role:{es:'Diseño, código y movimiento en un solo perfil: de la estrategia al lanzamiento.',en:"Design, code and motion in one profile: from strategy to launch."},lead:{es:'Diseño, desarrollo y producción multimedia para empresas y proyectos de gran escala.',en:"Design, development and multimedia production for companies and large-scale projects."},pitch:{es:'Soy Santiago Castillo, ingeniero en Multimedia. Integro tres disciplinas en un mismo proceso, desde el levantamiento de requisitos hasta la entrega final, con un solo criterio técnico y visual.',en:"I'm Santiago Castillo, a multimedia engineer. I bring three disciplines into a single process, from requirements to final delivery, with one technical and visual standard."},tags:[]},
     {id:'ux',label:{es:'UX / UI Designer',en:"UX / UI Designer"},role:{es:'Diseño productos digitales claros, accesibles y medibles, desde la investigación hasta el sistema de diseño.',en:"I design clear, accessible digital products with measurable results, from research through design systems."},pitch:{es:'Convierto problemas complejos en interfaces simples: investigo, prototipo, pruebo con usuarios y entrego sistemas de diseño listos para desarrollo.',en:"I turn complex problems into simple interfaces through research, prototyping, and user testing, then deliver design systems ready for development."},tags:['ux','ui','producto','figma']},
     {id:'motion',label:{es:'Motion Designer',en:"Motion Designer"},role:{es:'Doy movimiento a marcas e interfaces con ritmo, intención y narrativa.',en:"I bring brands and interfaces to life through purposeful motion and storytelling."},pitch:{es:'Animo identidades, interfaces y piezas audiovisuales con un criterio técnico y narrativo que hace que cada transición tenga sentido.',en:"I animate identities, interfaces, and audiovisual pieces, making each transition purposeful."},tags:['motion','video','branding','after-effects']},
     {id:'front',label:{es:'Frontend Creativo',en:"Creative Frontend"},role:{es:'Construyo sitios web interactivos y rápidos con animación avanzada y WebGL.',en:"I build fast, interactive websites with advanced animation and WebGL."},pitch:{es:'Desarrollo experiencias web de alto impacto visual sin sacrificar rendimiento: JavaScript, React, Three.js, GSAP y shaders.',en:"I build visually engaging, high-performance web experiences with JavaScript, React, Three.js, GSAP, and shaders."},tags:['frontend','webgl','web','creative-coding','d3']},
@@ -1746,31 +1716,8 @@ function renderTranslations(){
   syncNavLabels();
 }
 
-const profileMotion=gsap.matchMedia();
-
-function renderProfile(skills){const e=env();
+function renderProfile(){const e=env();
   document.getElementById('pitch').innerHTML=(e.lead?`<strong class="pitch-lead">${esc(localized(e.lead))}</strong>`:'')+`<span class="pitch-body">${esc(localized(e.pitch))}</span>`;
-  profileMotion.revert();
-  const areas=DATA.envs.find(({id})=>id==='general').areas;
-  const labels=new Map(areas.map(area=>[area,[]]));
-  for(const skill of skills){
-    const area=areas.find(({match})=>match.includes(skill.en))||areas[1];
-    labels.get(area).push(localized(skill));
-  }
-  const list=document.getElementById('areas');
-  list.innerHTML=[...labels].filter(([,names])=>names.length).map(([area,names])=>
-    `<div class="area"><dt><span class="area-term"><span class="area-word">${esc(localized(area.t))}</span><span class="area-pixels" aria-hidden="true"><i></i><i></i><i></i></span></span></dt><dd>${esc(names.join(', '))}</dd></div>`
-  ).join('');
-  profileMotion.add('(prefers-reduced-motion: no-preference)',()=>{
-    for(const term of list.querySelectorAll('.area-term')){
-      const word=term.querySelector('.area-word');
-      const pixels=term.querySelector('.area-pixels');
-      gsap.fromTo(word,{'--fill':'0%'},{'--fill':'100%',ease:'none',
-        scrollTrigger:{trigger:term,start:'top 88%',end:'top 45%',scrub:true}});
-      gsap.fromTo(pixels,{opacity:0,x:-3,y:-3},{opacity:1,x:0,y:0,duration:.2,
-        scrollTrigger:{trigger:term,start:'top 45%',toggleActions:'play none none reverse'}});
-    }
-  });
   const role=document.getElementById('envRole');
   if(role)role.textContent=localized(e.role);
 }
@@ -2107,7 +2054,7 @@ function refreshSkills(){
   const oldHeight=height();
   const analyses=projects.map(analyzeProject);
   const {skills,tools}=collectSkills(analyses);
-  renderProfile(skills);
+  renderProfile();
   renderTools(tools);
   renderServices(collectServices(analyses));
   if(oldHeight!==height())ScrollTrigger.refresh();
