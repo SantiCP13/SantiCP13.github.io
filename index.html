@@ -144,10 +144,6 @@ section{padding:16vh 4vw}
 @media(max-width:800px){.sec-head{grid-template-columns:1fr}}
 
 /* skills */
-.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));border-top:1px solid var(--line)}
-.skill{padding:26px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
-.skill:nth-child(odd){padding-right:24px}
-.skill b{font-weight:400}
 
 /* projects */
 /* Mosaico sin huecos: filas de dos a 16:9 (la proporción de las portadas); si el total es impar, el primero ocupa toda la fila */
@@ -325,7 +321,7 @@ html[data-theme=dark] .gen{background:#1e1a16}
 html[data-theme=dark] .card .media{background:var(--card)}
 
 /* ---- marquesina ---- */
-#skills[hidden],#tools[hidden],#services[hidden],#navLinks a[href="#services"][hidden]{display:none}
+#tools[hidden],#services[hidden],#navLinks a[href="#services"][hidden]{display:none}
 
 /* ---- titulares por letra ---- */
 .ch{display:inline-block;will-change:transform}
@@ -376,7 +372,6 @@ dialog h4{font-size:var(--fs-h3)!important;font-weight:700!important}
 .pitch{font-family:var(--sans);font-size:var(--fs-pitch);font-weight:300;letter-spacing:-.02em;line-height:1.3}
 .mono{font-family:var(--sans);font-size:var(--fs-label);font-weight:500;letter-spacing:.08em;text-transform:uppercase}
 .hero .role,.modal .txt p,.gen .hint{font-size:var(--fs-body);font-weight:400;line-height:1.6}
-.skill b{font-weight:600}
 .field input,.field select,.field textarea{font-size:clamp(1rem,.95rem + .3vw,1.25rem)}
 .btn{font-weight:600;font-size:var(--fs-body)}
 nav .links a,.chip{font-weight:500}
@@ -458,8 +453,6 @@ nav.menu-on .menuBtn span:nth-child(2){top:21px;transform:rotate(-45deg)}
   .envbar .label{display:none}
   section{padding:10vh 5vw}
   .sec-head{margin-bottom:5vh;gap:3vh}
-  .skills{grid-template-columns:1fr 1fr}
-  .skill{padding:18px 0}
   .card .del{opacity:1}
   .field input,.field select,.field textarea{font-size:16px}
   .btn{padding:16px 24px;width:100%;justify-content:center}
@@ -475,8 +468,6 @@ nav.menu-on .menuBtn span:nth-child(2){top:21px;transform:rotate(-45deg)}
   footer .row{flex-direction:column;margin-top:5vh}
 }
 @media (max-width:420px){
-  .skills{grid-template-columns:1fr}
-  .skill:nth-child(odd){padding-right:0}
 }
 
 /* ================= GLASSMORPHISM ================= */
@@ -487,12 +478,9 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-2;pointer-events:none
   background:radial-gradient(40% 35% at 12% 20%,rgba(var(--a1),.16),transparent 70%),radial-gradient(35% 30% at 88% 35%,rgba(var(--a2),.16),transparent 70%),
   radial-gradient(40% 35% at 70% 85%,rgba(var(--a3),.14),transparent 70%),radial-gradient(30% 30% at 20% 80%,rgba(var(--a4),.1),transparent 70%)}
 html[data-theme=dark] body::before{opacity:1.6}
-.glass,.skill,.exp,.edu,.tool,.lrow,.viewtog .chip,.modal .txt,footer,.toast{
+.glass,.exp,.edu,.tool,.lrow,.viewtog .chip,.modal .txt,footer,.toast{
   background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border:1px solid var(--glass-brd);box-shadow:var(--glass-shadow)}
 /* tarjetas y bloques con esquinas suaves */
-.skills{border:none;display:grid;gap:12px}
-@media (min-width:801px){.skills{grid-template-columns:repeat(4,1fr)}}
-.skill{border-radius:18px;padding:22px 24px!important}
 .exp{border-radius:22px;padding:clamp(22px,3vh,32px) clamp(20px,2.5vw,36px);margin-bottom:14px;border-bottom:1px solid var(--glass-brd)}
 .edu{border-radius:20px;padding:clamp(20px,3vh,30px) clamp(20px,2.5vw,32px);margin-bottom:12px;border-top:1px solid var(--glass-brd)}
 .edu:last-child{border-bottom:1px solid var(--glass-brd)}
@@ -511,8 +499,6 @@ footer{margin:0 clamp(12px,2vw,24px) clamp(12px,2vw,24px);border-radius:clamp(24
 .scard .num{color:#fff!important;opacity:.9}
 .svc-bg{background:radial-gradient(60% 60% at 20% 20%,rgba(var(--a3),.9),transparent 70%),radial-gradient(50% 50% at 85% 70%,rgba(var(--a2),.7),transparent 70%),radial-gradient(50% 60% at 40% 100%,rgba(var(--a4),.8),transparent 70%),var(--accent)}
 .gen{display:none}
-@media (max-width:800px){.skill{padding:18px!important}}
-@media (max-width:799px){#skills{grid-template-columns:1fr 1fr;gap:10px}#skills .skill{padding:14px 10px!important;min-height:58px;align-items:center;justify-content:center;text-align:center;line-height:1.3}#skills .skill b{min-width:0;overflow-wrap:break-word}#skills .skill span{display:none}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--glass:rgba(255,255,255,.85)}html[data-theme=dark]{--glass:rgba(30,30,34,.9)}}
 
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
@@ -639,14 +625,33 @@ nav.menu-on ~ .totop{opacity:0!important;pointer-events:none}
 /* Ritmo vertical: cada sección aporta la mitad del espacio, así no se duplica entre vecinas (Servicios es un panel y conserva el suyo) */
 section:not(.svc){padding-block:clamp(48px,9vh,100px)}
 @media (min-width:801px){#about .sec-head{align-items:start}}
-#about:has(#skills[hidden]) .sec-head{margin-bottom:0}
+#about:has(.areas:empty) .sec-head{margin-bottom:0}
 #pitch{max-width:900px}
-.areas{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.6vw,40px);margin-top:clamp(28px,4.5vh,48px)}
+.areas{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px) clamp(16px,3vw,48px);margin:0}
 .areas:empty{display:none}
-.areas div{border-top:1px solid color-mix(in srgb,var(--ink) 28%,transparent);padding-top:16px}
-.areas dt{font-family:var(--serif);font-weight:700;font-size:1.15rem;letter-spacing:-.02em}
-.areas dd{margin:8px 0 0;font-size:var(--fs-body);line-height:1.55}
-@media (max-width:1000px){.areas{grid-template-columns:1fr;gap:18px}}
+.area{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:baseline}
+.area dt{font-family:var(--serif);font-weight:800;font-size:clamp(64px,8.6vw,136px);letter-spacing:-.05em;line-height:.95}
+.area dd{margin:0;max-width:34ch;font-family:var(--sans);font-size:clamp(1rem,.8rem + .7vw,1.4rem);line-height:1.5}
+.area-term{position:relative;display:inline-block;padding-right:.34em}
+/* el relleno evita que background-clip recorte la «g» y la última letra */
+.area-word{display:inline-block;color:var(--ink);padding:.05em .07em .2em 0;margin:-.05em -.07em -.2em 0}
+@supports (background-clip:text){
+  .area-word{
+    background:linear-gradient(90deg,var(--ink) var(--fill,100%),color-mix(in srgb,var(--ink) 18%,transparent) var(--fill,100%));
+    background-clip:text;color:transparent;
+  }
+}
+.area-pixels{position:absolute;right:0;bottom:0;width:.34em;height:.2em;pointer-events:none}
+.area-pixels i{position:absolute;width:.08em;height:.08em;border-radius:.015em;background:var(--accent)}
+.area-pixels i:nth-child(1){left:.03em;top:0}
+.area-pixels i:nth-child(2){left:.13em;top:.06em}
+.area-pixels i:nth-child(3){left:.23em;top:.12em}
+@media (max-width:799px){
+  .areas{grid-template-columns:minmax(0,1fr)}
+  .area{justify-items:center;gap:12px;text-align:center}
+  .area dt{font-size:min(13vw,104px)}
+  .area dd{max-width:32ch;text-wrap:balance}
+}
 .pitch-lead,.pitch-body{display:block}
 .pitch-lead{font-family:var(--serif);font-weight:700;font-size:clamp(1.6rem,1.1rem + 2.1vw,3rem);line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
 .pitch-lead+.pitch-body{margin-top:1.1em;font-size:clamp(1.05rem,.98rem + .35vw,1.3rem);font-weight:400;line-height:1.6;letter-spacing:0;max-width:62ch}
@@ -655,8 +660,7 @@ section:not(.svc){padding-block:clamp(48px,9vh,100px)}
 @media (max-width:799px) and (orientation:portrait){
   .sec-head{display:flex;flex-direction:column;align-items:center;text-align:center}
   #about,#services,#work,#education,#tools,#contact{text-align:center}
-  #about .skill,#services .scard ul,#work .viewtog,#tools .toolgrid,#contact .contact-list,#contact .social{justify-content:center}
-  #about .skill{align-items:center}
+  #services .scard ul,#work .viewtog,#tools .toolgrid,#contact .contact-list,#contact .social{justify-content:center}
   #education .edu .r{text-align:center}
   #contact button.big{margin-inline:auto;justify-content:center;text-align:center}
   #contact .talk-form{text-align:left}
@@ -694,9 +698,9 @@ section:not(.svc){padding-block:clamp(48px,9vh,100px)}
 <section id="about">
   <div class="sec-head">
     <div class="sec-label" id="envTag" role="heading" aria-level="2"><span class="sl-title" data-i18n="profile">Perfil</span></div>
-    <div class="pitch-col"><p class="pitch" id="pitch"></p><dl class="areas" id="areas"></dl></div>
+    <div class="pitch-col"><p class="pitch" id="pitch"></p></div>
   </div>
-  <div class="skills mono" id="skills" hidden></div>
+  <dl class="areas" id="areas"></dl>
 </section>
 
 <section id="services" class="svc" hidden>
@@ -1345,9 +1349,9 @@ const DATA = {
   ],
   envs: [
     {id:'general',label:{es:'General',en:"General"},role:{es:'Diseño, código y movimiento en un solo perfil: de la estrategia al lanzamiento.',en:"Design, code and motion in one profile: from strategy to launch."},lead:{es:'Diseño, desarrollo y producción multimedia para empresas y proyectos de gran escala.',en:"Design, development and multimedia production for companies and large-scale projects."},pitch:{es:'Soy Santiago Castillo, ingeniero en Multimedia. Integro tres disciplinas en un mismo proceso, desde el levantamiento de requisitos hasta la entrega final, con un solo criterio técnico y visual.',en:"I'm Santiago Castillo, a multimedia engineer. I bring three disciplines into a single process, from requirements to final delivery, with one technical and visual standard."},areas:[
-      {t:{es:'Diseño',en:'Design'},d:{es:'Investigación de usuarios, arquitectura de información, UX/UI, prototipos, sistemas de diseño e identidad visual.',en:'User research, information architecture, UX/UI, prototyping, design systems and visual identity.'}},
-      {t:{es:'Desarrollo',en:'Development'},d:{es:'Plataformas web, aplicaciones y videojuegos: frontend, backend, integración de APIs, pruebas y despliegue.',en:'Web platforms, apps and video games: frontend, backend, API integration, testing and deployment.'}},
-      {t:{es:'Producción multimedia',en:'Multimedia production'},d:{es:'Video, motion graphics, animación 3D, sonido y experiencias interactivas en tiempo real.',en:'Video, motion graphics, 3D animation, sound and real-time interactive experiences.'}}
+      {t:{es:'Diseño',en:'Design'},match:['UX/UI design','Branding']},
+      {t:{es:'Desarrollo',en:'Development'},match:['Web development','SEO','Full stack','Backend and APIs','Mobile apps','Data visualization','E-learning','E-commerce','Artificial intelligence','Databases']},
+      {t:{es:'Multimedia',en:'Multimedia'},match:['Creative frontend','Video games','3D / WebGL','Motion graphics','Multimedia production','Interactive installations','AR / VR']}
     ],tags:[]},
     {id:'ux',label:{es:'UX / UI Designer',en:"UX / UI Designer"},role:{es:'Diseño productos digitales claros, accesibles y medibles, desde la investigación hasta el sistema de diseño.',en:"I design clear, accessible digital products with measurable results, from research through design systems."},pitch:{es:'Convierto problemas complejos en interfaces simples: investigo, prototipo, pruebo con usuarios y entrego sistemas de diseño listos para desarrollo.',en:"I turn complex problems into simple interfaces through research, prototyping, and user testing, then deliver design systems ready for development."},tags:['ux','ui','producto','figma']},
     {id:'motion',label:{es:'Motion Designer',en:"Motion Designer"},role:{es:'Doy movimiento a marcas e interfaces con ritmo, intención y narrativa.',en:"I bring brands and interfaces to life through purposeful motion and storytelling."},pitch:{es:'Animo identidades, interfaces y piezas audiovisuales con un criterio técnico y narrativo que hace que cada transición tenga sentido.',en:"I animate identities, interfaces, and audiovisual pieces, making each transition purposeful."},tags:['motion','video','branding','after-effects']},
@@ -1742,13 +1746,31 @@ function renderTranslations(){
   syncNavLabels();
 }
 
+const profileMotion=gsap.matchMedia();
+
 function renderProfile(skills){const e=env();
   document.getElementById('pitch').innerHTML=(e.lead?`<strong class="pitch-lead">${esc(localized(e.lead))}</strong>`:'')+`<span class="pitch-body">${esc(localized(e.pitch))}</span>`;
-  const areas=e.areas||[];
-  document.getElementById('areas').innerHTML=areas.map(a=>`<div><dt>${esc(localized(a.t))}</dt><dd>${esc(localized(a.d))}</dd></div>`).join('');
-  const grid=document.getElementById('skills');
-  grid.hidden=!skills.length;
-  grid.innerHTML=skills.map((s,i)=>`<div class="skill"><b>${esc(s)}</b><span style="color:var(--mute)">${String(i+1).padStart(2,'0')}</span></div>`).join('');
+  profileMotion.revert();
+  const areas=DATA.envs.find(({id})=>id==='general').areas;
+  const labels=new Map(areas.map(area=>[area,[]]));
+  for(const skill of skills){
+    const area=areas.find(({match})=>match.includes(skill.en))||areas[1];
+    labels.get(area).push(localized(skill));
+  }
+  const list=document.getElementById('areas');
+  list.innerHTML=[...labels].filter(([,names])=>names.length).map(([area,names])=>
+    `<div class="area"><dt><span class="area-term"><span class="area-word">${esc(localized(area.t))}</span><span class="area-pixels" aria-hidden="true"><i></i><i></i><i></i></span></span></dt><dd>${esc(names.join(', '))}</dd></div>`
+  ).join('');
+  profileMotion.add('(prefers-reduced-motion: no-preference)',()=>{
+    for(const term of list.querySelectorAll('.area-term')){
+      const word=term.querySelector('.area-word');
+      const pixels=term.querySelector('.area-pixels');
+      gsap.fromTo(word,{'--fill':'0%'},{'--fill':'100%',ease:'none',
+        scrollTrigger:{trigger:term,start:'top 88%',end:'top 45%',scrub:true}});
+      gsap.fromTo(pixels,{opacity:0,x:-3,y:-3},{opacity:1,x:0,y:0,duration:.2,
+        scrollTrigger:{trigger:term,start:'top 45%',toggleActions:'play none none reverse'}});
+    }
+  });
   const role=document.getElementById('envRole');
   if(role)role.textContent=localized(e.role);
 }
@@ -2078,15 +2100,14 @@ function renderServices(entries){
 }
 
 function refreshSkills(){
-  const grid=document.getElementById('skills');
+  const about=document.getElementById('about');
   const section=document.getElementById('tools');
   const services=document.getElementById('services');
-  const height=()=>grid.offsetHeight+section.offsetHeight+services.offsetHeight;
+  const height=()=>about.offsetHeight+section.offsetHeight+services.offsetHeight;
   const oldHeight=height();
   const analyses=projects.map(analyzeProject);
   const {skills,tools}=collectSkills(analyses);
-  const labels=[...new Set(skills.map(localized))];
-  renderProfile(labels);
+  renderProfile(skills);
   renderTools(tools);
   renderServices(collectServices(analyses));
   if(oldHeight!==height())ScrollTrigger.refresh();
