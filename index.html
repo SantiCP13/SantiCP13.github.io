@@ -116,6 +116,8 @@ nav a:hover::after{transform:scaleX(1);transform-origin:left}
 .sc-track::after{content:"";position:absolute;left:0;top:0;width:1px;height:14px;background:currentColor;animation:scRun 1.8s cubic-bezier(.65,0,.35,1) infinite}
 @keyframes scRun{0%{transform:translateY(-14px)}100%{transform:translateY(36px)}}
 @media (prefers-reduced-motion:reduce){.sc-track::after{animation:none;transform:translateY(11px)}}
+/* el fondo del Inicio se funde con Perfil; termina en 82 % porque al desplazar crece a 1.25 y .hero lo recorta */
+#heroCanvas{-webkit-mask-image:linear-gradient(#000 42%,rgba(0,0,0,.86) 51%,rgba(0,0,0,.5) 63%,rgba(0,0,0,.16) 74%,transparent 82%);mask-image:linear-gradient(#000 42%,rgba(0,0,0,.86) 51%,rgba(0,0,0,.5) 63%,rgba(0,0,0,.16) 74%,transparent 82%)}
 .hero .meta{display:flex;justify-content:flex-end;align-items:flex-end;margin-top:4vh;position:relative;gap:24px;flex-wrap:wrap}
 @media (max-width:799px) and (orientation:portrait){.hero{text-align:center}.hero .meta{justify-content:center}}
 .hero .role{max-width:420px;font-size:17px;line-height:1.45}
